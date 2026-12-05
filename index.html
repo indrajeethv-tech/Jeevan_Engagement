@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f7f0e7" />
+  <title>A Warm Welcome to Our Home | Engagement Invitation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--ivory:#f7f0e7;--paper:#fffaf3;--maroon:#6f2636;--terracotta:#a65343;--gold:#b89558;--ink:#342a27;--muted:#786b63}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--ivory);color:var(--ink);font-family:'Plus Jakarta Sans',sans-serif}
+    .serif{font-family:'Cormorant Garamond',serif}
+    .gold-rule{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+    .ornament{color:var(--gold);opacity:.72}
+    .paper-card{background:rgba(255,250,243,.88);border:1px solid rgba(184,149,88,.42);box-shadow:0 14px 40px rgba(75,43,34,.06)}
+    .entry{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#fffaf2 0,#f2e5d6 65%,#ead8c5 100%);transition:opacity .9s ease,visibility .9s ease}
+    .entry.closed{opacity:0;visibility:hidden;pointer-events:none}
+    .entry-inner{animation:floatIn 1.1s ease both}
+    @keyframes floatIn{from{opacity:0;transform:translateY(22px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+    .monogram{border:1px solid var(--gold);outline:1px solid rgba(184,149,88,.45);outline-offset:7px;border-radius:50%}
+    .arch{border-radius:999px 999px 24px 24px;border:1px solid var(--gold);padding:9px;background:#f1e2d2}
+    .arch-inner{border-radius:999px 999px 18px 18px;overflow:hidden;aspect-ratio:4/5;background:linear-gradient(145deg,#ead5c1,#f8eee2);display:grid;place-items:center}
+    .count-box{background:#fffaf3;border:1px solid rgba(184,149,88,.5);min-width:64px}
+    .btn-primary{background:var(--maroon);color:#fffaf3;transition:transform .2s,background .2s}
+    .btn-primary:hover{background:#57202d;transform:translateY(-2px)}
+    .btn-outline{border:1px solid var(--gold);color:var(--maroon);transition:background .2s}
+    .btn-outline:hover{background:#f2e5d6}
+    .floral-corner{position:absolute;width:118px;height:118px;pointer-events:none;opacity:.24}
+    .floral-corner svg{width:100%;height:100%}
+    .map-frame{background:linear-gradient(135deg,#eee2d3,#e4d2bd);min-height:245px;position:relative;overflow:hidden}
+    .map-frame:before,.map-frame:after{content:"";position:absolute;border:1px solid rgba(111,38,54,.14);border-radius:50%;width:380px;height:220px;transform:rotate(-28deg);left:8%;top:12%}
+    .map-frame:after{width:480px;height:160px;left:28%;top:38%;transform:rotate(22deg)}
+    .map-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(111,38,54,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(111,38,54,.07) 1px,transparent 1px);background-size:34px 34px;opacity:.5}
+    @media(min-width:768px){.map-frame{min-height:330px}.floral-corner{width:160px;height:160px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <!-- ENTRY COVER -->
+  <div id="entryScreen" class="entry px-6">
+    <div class="entry-inner text-center max-w-md">
+      <div class="mx-auto mb-9 monogram w-28 h-28 flex items-center justify-center">
+        <span id="coverInitials" class="serif text-4xl text-[#6f2636]">A & D</span>
+      </div>
+      <p id="coverEyebrow" class="text-[10px] tracking-[.34em] uppercase text-[#9a7650] mb-4">A celebration of love</p>
+      <h1 id="coverTitle" class="serif text-5xl sm:text-6xl leading-[.95] text-[#6f2636]">A Warm Welcome<br>to Our Home</h1>
+      <div class="gold-rule w-32 mx-auto my-7"></div>
+      <p id="coverSubtitle" class="text-sm text-[#786b63] mb-8">Join us as we begin a beautiful new chapter.</p>
+      <button id="openInvitation" class="btn-primary rounded-full px-8 py-3 text-xs tracking-[.18em] uppercase shadow-lg">Open Invitation <span class="ml-2">✧</span></button>
+      <p id="coverDate" class="mt-7 text-[10px] tracking-[.22em] uppercase text-[#9a7650]"></p>
+    </div>
+  </div>
+
+  <main id="invitation" class="overflow-hidden">
+    <header class="relative max-w-6xl mx-auto px-5 pt-14 pb-10 text-center">
+      <div class="floral-corner top-0 left-0"><svg viewBox="0 0 140 140" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M8 132C15 76 54 26 132 8M22 118c-2-27 12-43 36-49-3 23-15 39-36 49Zm28-43C43 50 59 31 83 25c-1 22-12 39-33 50Zm26-28c7-23 25-34 48-32-7 21-23 32-48 32ZM28 91c18-5 33 2 42 20-18 7-34 0-42-20Zm34-40c-4-18 5-33 23-41 5 18-3 33-23 41Z"/></svg></div>
+      <div class="floral-corner top-0 right-0 -scale-x-100"><svg viewBox="0 0 140 140" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M8 132C15 76 54 26 132 8M22 118c-2-27 12-43 36-49-3 23-15 39-36 49Zm28-43C43 50 59 31 83 25c-1 22-12 39-33 50Zm26-28c7-23 25-34 48-32-7 21-23 32-48 32ZM28 91c18-5 33 2 42 20-18 7-34 0-42-20Zm34-40c-4-18 5-33 23-41 5 18-3 33-23 41Z"/></svg></div>
+      <p id="blessingEyebrow" class="text-[10px] uppercase tracking-[.3em] text-[#9a7650] mb-4">With the blessings of</p>
+      <h2 id="blessingElders" class="serif text-2xl sm:text-3xl text-[#6f2636]"></h2>
+      <p id="blessingParents" class="mt-2 text-xs sm:text-sm text-[#786b63] leading-7"></p>
+      <div class="gold-rule max-w-xs mx-auto mt-8"></div>
+    </header>
+
+    <!-- BRIDE & GROOM -->
+    <section class="relative max-w-6xl mx-auto px-5 py-12 md:py-20">
+      <div class="grid md:grid-cols-[1fr_.82fr_1fr] gap-9 md:gap-5 items-center text-center">
+        <div class="reveal order-2 md:order-1">
+          <p id="brideLabel" class="uppercase tracking-[.28em] text-[10px] text-[#9a7650] mb-2">The Bride</p>
+          <h2 id="brideName" class="serif text-5xl sm:text-6xl text-[#6f2636] leading-none"></h2>
+          <p id="brideTagline" class="text-xs text-[#786b63] mt-3"></p>
+        </div>
+        <div class="reveal order-1 md:order-2 max-w-[250px] mx-auto">
+          <div class="arch">
+            <div class="arch-inner">
+              <img id="couplePhoto" src="" alt="" class="w-full h-full object-cover hidden">
+              <div id="photoPlaceholder" class="text-center px-5">
+                <div class="serif text-5xl text-[#a65343] mb-2">A <span class="text-[#b89558]">&</span> D</div>
+                <p class="text-[9px] uppercase tracking-[.2em] text-[#8b7061]">Together is a beautiful place</p>
+                <span class="block text-3xl text-[#b89558] mt-4">❀</span>
+              </div>
+            </div>
+          </div>
+          <p id="photoCaption" class="text-[9px] text-[#9a7650] mt-4 tracking-[.14em] uppercase"></p>
+        </div>
+        <div class="reveal order-3">
+          <p id="groomLabel" class="uppercase tracking-[.28em] text-[10px] text-[#9a7650] mb-2">The Groom</p>
+          <h2 id="groomName" class="serif text-5xl sm:text-6xl text-[#6f2636] leading-none"></h2>
+          <p id="groomTagline" class="text-xs text-[#786b63] mt-3"></p>
+        </div>
+      </div>
+      <div class="text-center mt-12 reveal">
+        <span class="ornament text-2xl">✧</span>
+        <h3 id="coupleTogether" class="serif text-3xl sm:text-4xl text-[#6f2636] mt-2"></h3>
+      </div>
+    </section>
+
+    <!-- INVITATION CONTEXT -->
+    <section class="bg-[#efe2d4] border-y border-[#d8c19d] relative">
+      <div class="max-w-4xl mx-auto px-6 py-16 md:py-20 text-center reveal">
+        <p id="noteEyebrow" class="uppercase tracking-[.3em] text-[10px] text-[#9a7650] mb-5">A little note from our family</p>
+        <span class="serif text-5xl text-[#b89558] leading-none">“</span>
+        <p id="invitationNote" class="serif text-2xl sm:text-3xl leading-relaxed text-[#59323a] max-w-3xl mx-auto -mt-1"></p>
+        <p id="noteSignoff" class="mt-7 text-xs tracking-[.18em] uppercase text-[#8a6258]"></p>
+      </div>
+    </section>
+
+    <!-- ENGAGEMENT DETAILS -->
+    <section class="max-w-6xl mx-auto px-5 py-16 md:py-24">
+      <div class="text-center mb-10 reveal">
+        <p id="detailsEyebrow" class="uppercase tracking-[.3em] text-[10px] text-[#9a7650] mb-3">Save the date</p>
+        <h2 id="detailsHeading" class="serif text-4xl sm:text-5xl text-[#6f2636]"></h2>
+        <p id="eventName" class="text-xs tracking-[.18em] uppercase text-[#a65343] mt-3"></p>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 reveal">
+        <div class="paper-card rounded-2xl p-6 text-center">
+          <span class="text-xl text-[#b89558]">▦</span><p id="dateLabel" class="text-[9px] uppercase tracking-[.2em] text-[#9a7650] mt-3"></p>
+          <p id="eventDate" class="serif text-2xl text-[#6f2636] mt-2"></p>
+        </div>
+        <div class="paper-card rounded-2xl p-6 text-center">
+          <span class="text-xl text-[#b89558]">◷</span><p id="timeLabel" class="text-[9px] uppercase tracking-[.2em] text-[#9a7650] mt-3"></p>
+          <p id="eventTime" class="serif text-2xl text-[#6f2636] mt-2"></p>
+        </div>
+        <div class="paper-card rounded-2xl p-6 text-center">
+          <span class="text-xl text-[#b89558]">⌂</span><p id="venueLabel" class="text-[9px] uppercase tracking-[.2em] text-[#9a7650] mt-3"></p>
+          <p id="venueName" class="serif text-2xl text-[#6f2636] mt-2"></p>
+          <p id="venueAddress" class="text-[10px] leading-5 text-[#786b63] mt-2"></p>
+        </div>
+        <div class="paper-card rounded-2xl p-6 text-center">
+          <span class="text-xl text-[#b89558]">✧</span><p id="landmarkLabel" class="text-[9px] uppercase tracking-[.2em] text-[#9a7650] mt-3"></p>
+          <p id="landmarkNote" class="text-xs leading-6 text-[#6f4b47] mt-3"></p>
+        </div>
+      </div>
+
+      <div class="mt-12 paper-card rounded-3xl p-6 sm:p-9 text-center reveal">
+        <p id="countdownEyebrow" class="uppercase tracking-[.25em] text-[10px] text-[#9a7650]"></p>
+        <h3 id="countdownHeading" class="serif text-3xl text-[#6f2636] mt-2"></h3>
+        <div id="countdown" class="flex justify-center gap-2 sm:gap-4 mt-6">
+          <div class="count-box rounded-xl py-3 px-2"><div id="days" class="serif text-3xl text-[#6f2636]">00</div><div id="daysLabel" class="text-[8px] tracking-[.16em] uppercase text-[#9a7650]"></div></div>
+          <div class="count-box rounded-xl py-3 px-2"><div id="hours" class="serif text-3xl text-[#6f2636]">00</div><div id="hoursLabel" class="text-[8px] tracking-[.16em] uppercase text-[#9a7650]"></div></div>
+          <div class="count-box rounded-xl py-3 px-2"><div id="minutes" class="serif text-3xl text-[#6f2636]">00</div><div id="minutesLabel" class="text-[8px] tracking-[.16em] uppercase text-[#9a7650]"></div></div>
+          <div class="count-box rounded-xl py-3 px-2"><div id="seconds" class="serif text-3xl text-[#6f2636]">00</div><div id="secondsLabel" class="text-[8px] tracking-[.16em] uppercase text-[#9a7650]"></div></div>
+        </div>
+        <p id="countdownComplete" class="hidden text-sm text-[#6f2636] mt-5"></p>
+        <button id="calendarButton" class="btn-primary rounded-full px-7 py-3 mt-7 text-[10px] tracking-[.16em] uppercase"></button>
+      </div>
+    </section>
+
+    <!-- GOOGLE MAPS LOCATION -->
+    <section class="bg-[#efe2d4] border-y border-[#d8c19d]">
+      <div class="max-w-6xl mx-auto px-5 py-16 md:py-20">
+        <div class="text-center mb-8 reveal">
+          <p id="locationEyebrow" class="uppercase tracking-[.3em] text-[10px] text-[#9a7650] mb-3">Find your way</p>
+          <h2 id="locationHeading" class="serif text-4xl sm:text-5xl text-[#6f2636]"></h2>
+          <p id="locationSubheading" class="text-xs text-[#786b63] mt-3"></p>
+        </div>
+        <div class="paper-card rounded-3xl overflow-hidden reveal">
+          <div class="map-frame">
+            <div class="map-grid"></div>
+            <div class="absolute inset-0 flex flex-col items-center justify-center text-center p-6 z-10">
+              <div class="w-14 h-14 rounded-full bg-[#fffaf3] border border-[#b89558] shadow-lg flex items-center justify-center text-2xl text-[#6f2636]">⌖</div>
+              <p id="mapVenue" class="serif text-3xl text-[#6f2636] mt-3"></p>
+              <p id="mapAddress" class="text-[10px] text-[#786b63] mt-1"></p>
+              <p id="mapPlaceholderText" class="text-[9px] uppercase tracking-[.14em] text-[#9a7650] mt-4"></p>
+            </div>
+          </div>
+          <div class="p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-5">
+            <div class="text-center sm:text-left"><p id="mapBottomTitle" class="serif text-2xl text-[#6f2636]"></p><p id="mapBottomNote" class="text-[10px] text-[#786b63] mt-1"></p></div>
+            <a id="directionsButton" target="_blank" rel="noopener noreferrer" class="btn-primary rounded-full px-7 py-3 text-[10px] tracking-[.14em] uppercase inline-flex items-center gap-2" href="#">Get Directions on Google Maps <span>↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT DETAILS -->
+    <section class="max-w-6xl mx-auto px-5 py-16 md:py-24">
+      <div class="text-center mb-10 reveal">
+        <p id="contactEyebrow" class="uppercase tracking-[.3em] text-[10px] text-[#9a7650] mb-3">We are happy to help</p>
+        <h2 id="contactHeading" class="serif text-4xl sm:text-5xl text-[#6f2636]"></h2>
+        <p id="contactSubheading" class="text-xs text-[#786b63] mt-3"></p>
+      </div>
+      <div id="contactCards" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <footer class="bg-[#6f2636] text-[#fff8ef] text-center px-6 py-12 relative">
+      <div class="serif text-4xl text-[#e1c99e]">✧</div>
+      <p id="footerMessage" class="serif text-2xl sm:text-3xl mt-2"></p>
+      <p id="footerNames" class="text-[10px] uppercase tracking-[.24em] text-[#e1c99e] mt-5"></p>
+      <p id="footerDate" class="text-[9px] tracking-[.18em] text-[#e7d6ca] mt-3"></p>
+    </footer>
+  </main>
+
+  <script>
+    // ========================= EDIT HERE: INVITATION DETAILS =========================
+    // Replace the sample values below. Keep the date in YYYY-MM-DD format and time in 24-hour HH:MM format.
+    // Couple photo: put your image (for example, couple.jpg) in the same folder as index.html and set photo.src to "couple.jpg".
+    // For a real map, paste a Google Maps share URL into maps.directionsUrl. Optional: set maps.embedUrl to a Google Maps embed URL.
+    const INVITATION_DATA = {
+      couple: {
+        brideName: "Madhurya", // <--- EDIT THIS
+        groomName: "Jeevan V S", // <--- EDIT THIS
+        brideTagline: "A soul full of warmth", // <--- EDIT THIS
+        groomTagline: "A heart full of grace", // <--- EDIT THIS
+        initials: "J & M", // <--- EDIT THIS
+        togetherLine: "Two hearts. One beautiful beginning.", // <--- EDIT THIS
+        photo: {
+          src: "couple.jpg.jpeg", // <--- EDIT THIS (example: "couple.jpg"; leave blank to show the designed placeholder)
+          alt: "Jeevan and Madhurya together" // <--- EDIT THIS
+        }
+      },
+      blessings: {
+        eyebrow: "With the blessings of", // <--- EDIT THIS
+        elders: "Our beloved parents", // <--- EDIT THIS
+        parents: "Mr. Sampath Kumar  ·  Mrs. Shoba Rani" // <--- EDIT THIS
+      },
+      invitation: {
+        coverEyebrow: "A celebration of love", // <--- EDIT THIS
+        coverTitle: "A Warm Welcome to Our Home", // <--- EDIT THIS
+        coverSubtitle: "Join us as we begin a beautiful new chapter.", // <--- EDIT THIS
+        noteEyebrow: "A little note from our family", // <--- EDIT THIS
+        note: "With hearts full of happiness, we invite you to join us at our family home as Jeevan and Madhurya exchange rings and take the first step towards a lifetime of togetherness. Your presence and blessings will make this intimate celebration even more special.", // <--- EDIT THIS
+        signoff: "With love, the Sampath Kumar & Shoba Rani families", // <--- EDIT THIS
+        footerMessage: "We cannot wait to celebrate with you.", // <--- EDIT THIS
+        footerDateLabel: "A day made special by your presence" // <--- EDIT THIS
+      },
+      event: {
+        name: "The Engagement Ceremony", // <--- EDIT THIS
+        date: "2026-12-14", // <--- EDIT THIS (YYYY-MM-DD)
+        startTime: "11:00", // <--- EDIT THIS (24-hour HH:MM)
+        endTime: "14:00", // <--- EDIT THIS (24-hour HH:MM)
+        displayDate: "Monday, 14 December 2026", // <--- EDIT THIS
+        displayTime: "11:00 AM onwards", // <--- EDIT THIS
+        venueName: "Abhimaani Convention Hall", // <--- EDIT THIS
+        venueAddress: "Abhimaani convention hall 3 Stage, Block 2, Basaveshwar Nagar, Bengaluru, Karnataka 560079", // <--- EDIT THIS
+        landmarkParking: "Opposite to Gangamma Thimmaiah Convention Hall (Choultry) and Near the IOC Petrol Pump on West of Chord Road (WOC).", // <--- EDIT THIS
+        timeZone: "Asia/Kolkata" // <--- EDIT THIS
+      },
+      maps: {
+        directionsUrl: "https://maps.app.goo.gl/uGEzvrA7x1ujmDkGA", // <--- EDIT THIS
+        embedUrl: "" // <--- EDIT THIS (optional Google Maps embed URL; leave blank to show the elegant map placeholder)
+      },
+      contacts: [
+        {
+          name: "Samapth Kumar", // <--- EDIT THIS
+          relation: "Groom's Father", // <--- EDIT THIS
+          phone: "+919739721806" // <--- EDIT THIS (country code + number; no spaces)
+        },
+        {
+          name: "Shoba Rani", // <--- EDIT THIS
+          relation: "Groom's Mother", // <--- EDIT THIS
+          phone: "+919986214522" // <--- EDIT THIS (country code + number; no spaces)
+        },
+        {
+          name: "Dakshayani VV", // <--- EDIT THIS
+          relation: "Groom's Family", // <--- EDIT THIS
+          phone: "+919343756214" // <--- EDIT THIS (country code + number; no spaces)
+        },
+        {
+          name: "Sathisha V V", // <--- EDIT THIS
+          relation: "Groom's Family", // <--- EDIT THIS
+          phone: "+919036601606" // <--- EDIT THIS (country code + number; no spaces)
+        },
+        {
+          name: "Jai Kiran", // <--- EDIT THIS
+          relation: "Groom's Family", // <--- EDIT THIS
+          phone: "+917795387332" // <--- EDIT THIS (country code + number; no spaces)
+        },
+      ],
+      labels: {
+        groom: "The Bride", // <--- EDIT THIS
+        bride: "The Groom", // <--- EDIT THIS
+        photoCaption: "A little glimpse of the two of us", // <--- EDIT THIS
+        detailsEyebrow: "Save the date", // <--- EDIT THIS
+        detailsHeading: "The Day We Say Yes", // <--- EDIT THIS
+        date: "Date", // <--- EDIT THIS
+        time: "Time", // <--- EDIT THIS
+        venue: "At Our Home", // <--- EDIT THIS
+        landmark: "Landmark", // <--- EDIT THIS
+        countdownEyebrow: "The celebration begins in", // <--- EDIT THIS
+        countdownHeading: "Counting the moments", // <--- EDIT THIS
+        days: "Days", // <--- EDIT THIS
+        hours: "Hours", // <--- EDIT THIS
+        minutes: "Minutes", // <--- EDIT THIS
+        seconds: "Seconds", // <--- EDIT THIS
+        countdownComplete: "The celebration day is here. We look forward to seeing you!", // <--- EDIT THIS
+        calendarButton: "Add to Calendar", // <--- EDIT THIS
+        locationEyebrow: "Find your way", // <--- EDIT THIS
+        locationHeading: "Our Home, Your Welcome", // <--- EDIT THIS
+        locationSubheading: "We look forward to welcoming you through our doors.", // <--- EDIT THIS
+        mapPlaceholder: "Your map link is ready below", // <--- EDIT THIS
+        mapBottomTitle: "See you at our home", // <--- EDIT THIS
+        mapBottomNote: "Tap below for turn-by-turn directions.", // <--- EDIT THIS
+        directionsButton: "Get Directions on Google Maps", // <--- EDIT THIS
+        contactEyebrow: "We are happy to help", // <--- EDIT THIS
+        contactHeading: "For Directions & Queries", // <--- EDIT THIS
+        contactSubheading: "Please feel free to reach out to our family.", // <--- EDIT THIS
+        callButton: "Call", // <--- EDIT THIS
+        whatsappButton: "WhatsApp" // <--- EDIT THIS
+      }
+    };
+    // =============================== END EDIT HERE ===============================
+
+    const $ = (id) => document.getElementById(id);
+    const setText = (id, value) => { const el = $(id); if (el) el.textContent = value ?? ""; };
+    const d = INVITATION_DATA;
+    const safePhone = (phone) => String(phone || "").replace(/[^\d+]/g, "");
+    const whatsappPhone = (phone) => String(phone || "").replace(/\D/g, "");
+
+    // Populate all invitation copy from the single configuration object.
+    setText("coverInitials", d.couple.initials);
+    setText("coverEyebrow", d.invitation.coverEyebrow);
+    setText("coverTitle", d.invitation.coverTitle);
+    setText("coverSubtitle", d.invitation.coverSubtitle);
+    setText("coverDate", d.event.displayDate);
+    setText("blessingEyebrow", d.blessings.eyebrow);
+    setText("blessingElders", d.blessings.elders);
+    setText("blessingParents", d.blessings.parents);
+    setText("brideLabel", d.labels.bride);
+    setText("groomLabel", d.labels.groom);
+    setText("brideName", d.couple.groomName);
+    setText("groomName", d.couple.brideName);
+    setText("brideTagline", d.couple.brideTagline);
+    setText("groomTagline", d.couple.groomTagline);
+    setText("coupleTogether", d.couple.togetherLine);
+    setText("photoCaption", d.labels.photoCaption);
+    setText("noteEyebrow", d.invitation.noteEyebrow);
+    setText("invitationNote", d.invitation.note);
+    setText("noteSignoff", d.invitation.signoff);
+    setText("detailsEyebrow", d.labels.detailsEyebrow);
+    setText("detailsHeading", d.labels.detailsHeading);
+    setText("eventName", d.event.name);
+    setText("dateLabel", d.labels.date);
+    setText("timeLabel", d.labels.time);
+    setText("venueLabel", d.labels.venue);
+    setText("landmarkLabel", d.labels.landmark);
+    setText("eventDate", d.event.displayDate);
+    setText("eventTime", d.event.displayTime);
+    setText("venueName", d.event.venueName);
+    setText("venueAddress", d.event.venueAddress);
+    setText("landmarkNote", d.event.landmarkParking);
+    setText("countdownEyebrow", d.labels.countdownEyebrow);
+    setText("countdownHeading", d.labels.countdownHeading);
+    setText("daysLabel", d.labels.days);
+    setText("hoursLabel", d.labels.hours);
+    setText("minutesLabel", d.labels.minutes);
+    setText("secondsLabel", d.labels.seconds);
+    setText("countdownComplete", d.labels.countdownComplete);
+    setText("calendarButton", d.labels.calendarButton);
+    setText("locationEyebrow", d.labels.locationEyebrow);
+    setText("locationHeading", d.labels.locationHeading);
+    setText("locationSubheading", d.labels.locationSubheading);
+    setText("mapVenue", d.event.venueName);
+    setText("mapAddress", d.event.venueAddress);
+    setText("mapPlaceholderText", d.labels.mapPlaceholder);
+    setText("mapBottomTitle", d.labels.mapBottomTitle);
+    setText("mapBottomNote", d.labels.mapBottomNote);
+    setText("directionsButton", d.labels.directionsButton);
+    $("directionsButton").href = d.maps.directionsUrl;
+    setText("contactEyebrow", d.labels.contactEyebrow);
+    setText("contactHeading", d.labels.contactHeading);
+    setText("contactSubheading", d.labels.contactSubheading);
+    setText("footerMessage", d.invitation.footerMessage);
+    setText("footerNames", `${d.couple.groomName} & ${d.couple.brideName}`);
+    setText("footerDate", d.invitation.footerDateLabel);
+
+    // Couple photo: set photo.src above to a local file such as "couple.jpg".
+    if (d.couple.photo.src) {
+      $("couplePhoto").src = d.couple.photo.src;
+      $("couplePhoto").alt = d.couple.photo.alt;
+      $("couplePhoto").classList.remove("hidden");
+      $("photoPlaceholder").classList.add("hidden");
+    }
+
+    // Optional Google Maps embed URL; otherwise retain the designed map placeholder.
+    if (d.maps.embedUrl) {
+      const frame = document.querySelector(".map-frame");
+      const iframe = document.createElement("iframe");
+      iframe.src = d.maps.embedUrl;
+      iframe.title = `Map to ${d.event.venueName}`;
+      iframe.loading = "lazy";
+      iframe.referrerPolicy = "no-referrer-when-downgrade";
+      iframe.allowFullscreen = true;
+      iframe.className = "absolute inset-0 w-full h-full border-0";
+      frame.replaceChildren(iframe);
+    }
+
+    // Build contact cards and safe one-tap Call / WhatsApp links from configured numbers.
+    const contactsRoot = $("contactCards");
+    d.contacts.forEach((person) => {
+      const card = document.createElement("article");
+      card.className = "paper-card rounded-2xl p-6 text-center reveal visible";
+      const name = document.createElement("h3");
+      name.className = "serif text-2xl text-[#6f2636]";
+      name.textContent = person.name;
+      const relation = document.createElement("p");
+      relation.className = "text-[9px] uppercase tracking-[.18em] text-[#9a7650] mt-1";
+      relation.textContent = person.relation;
+      const actions = document.createElement("div");
+      actions.className = "flex justify-center gap-2 mt-5";
+      const call = document.createElement("a");
+      call.href = `tel:${safePhone(person.phone)}`;
+      call.className = "btn-outline rounded-full px-5 py-2 text-[10px] tracking-[.12em] uppercase";
+      call.textContent = `☎ ${d.labels.callButton}`;
+      const wa = document.createElement("a");
+      wa.href = `https://wa.me/${whatsappPhone(person.phone)}`;
+      wa.target = "_blank";
+      wa.rel = "noopener noreferrer";
+      wa.className = "btn-primary rounded-full px-5 py-2 text-[10px] tracking-[.12em] uppercase";
+      wa.textContent = `◉ ${d.labels.whatsappButton}`;
+      actions.append(call, wa);
+      card.append(name, relation, actions);
+      contactsRoot.append(card);
+    });
+
+    // Entry reveal.
+    $("openInvitation").addEventListener("click", () => {
+      $("entryScreen").classList.add("closed");
+      document.body.style.overflow = "";
+      setTimeout(() => $("invitation").scrollIntoView({behavior:"smooth", block:"start"}), 120);
+    });
+    document.body.style.overflow = "hidden";
+
+    // Scroll reveal for editorial sections.
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, {threshold: 0.12});
+    document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
+
+    // Countdown uses the configured local date/time and time zone.
+    function zonedDateToUtc(dateString, timeString, timeZone) {
+      const [year, month, day] = dateString.split("-").map(Number);
+      const [hour, minute] = timeString.split(":").map(Number);
+      const targetParts = {year, month, day, hour, minute, second: 0};
+      let guess = Date.UTC(year, month - 1, day, hour, minute);
+      const fmt = new Intl.DateTimeFormat("en-GB", {
+        timeZone, year:"numeric", month:"2-digit", day:"2-digit",
+        hour:"2-digit", minute:"2-digit", second:"2-digit", hourCycle:"h23"
+      });
+      for (let i = 0; i < 2; i++) {
+        const parts = Object.fromEntries(fmt.formatToParts(new Date(guess)).filter(p => p.type !== "literal").map(p => [p.type, Number(p.value)]));
+        const represented = Date.UTC(parts.year, parts.month - 1, parts.day, parts.hour, parts.minute, parts.second);
+        const desired = Date.UTC(targetParts.year, targetParts.month - 1, targetParts.day, targetParts.hour, targetParts.minute, 0);
+        guess += desired - represented;
+      }
+      return guess;
+    }
+    const eventTimestamp = zonedDateToUtc(d.event.date, d.event.startTime, d.event.timeZone || "Asia/Kolkata");
+    function updateCountdown() {
+      let remaining = Math.max(0, eventTimestamp - Date.now());
+      const days = Math.floor(remaining / 86400000); remaining %= 86400000;
+      const hours = Math.floor(remaining / 3600000); remaining %= 3600000;
+      const minutes = Math.floor(remaining / 60000); remaining %= 60000;
+      const seconds = Math.floor(remaining / 1000);
+      $("days").textContent = String(days).padStart(2,"0");
+      $("hours").textContent = String(hours).padStart(2,"0");
+      $("minutes").textContent = String(minutes).padStart(2,"0");
+      $("seconds").textContent = String(seconds).padStart(2,"0");
+      $("countdownComplete").classList.toggle("hidden", eventTimestamp > Date.now());
+      $("countdown").classList.toggle("hidden", eventTimestamp <= Date.now());
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Download a standards-based .ics calendar invitation without a third-party library.
+    $("calendarButton").addEventListener("click", () => {
+      const endTimestamp = zonedDateToUtc(d.event.date, d.event.endTime, d.event.timeZone || "Asia/Kolkata");
+      const toICS = (timestamp) => new Date(timestamp).toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");
+      const escapeICS = (value) => String(value).replace(/\\/g,"\\\\").replace(/\n/g,"\\n").replace(/,/g,"\\,").replace(/;/g,"\\;");
+      const ics = [
+        "BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Warm Welcome//Engagement Invitation//EN","CALSCALE:GREGORIAN","BEGIN:VEVENT",
+        `UID:${Date.now()}-${Math.random().toString(36).slice(2)}@warmwelcome.local`,
+        `DTSTAMP:${toICS(Date.now())}`,`DTSTART:${toICS(eventTimestamp)}`,`DTEND:${toICS(endTimestamp)}`,
+        `SUMMARY:${escapeICS(d.event.name + " — " + d.couple.brideName + " & " + d.couple.groomName)}`,
+        `LOCATION:${escapeICS(d.event.venueName + ", " + d.event.venueAddress)}`,
+        `DESCRIPTION:${escapeICS(d.invitation.note + " Directions: " + d.maps.directionsUrl)}`,
+        "END:VEVENT","END:VCALENDAR"
+      ].join("\r\n");
+      const blob = new Blob([ics], {type:"text/calendar;charset=utf-8"});
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "engagement-invitation.ics";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+    });
+  </script>
+</body>
+</html>
